@@ -775,6 +775,89 @@
   .app-t{ font-weight:700; color:#7a6ea8; }
   .app-m{ color:var(--muted); font-style:italic; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .app-tot{ font-size:12px; color:var(--muted); margin-top:7px; padding-top:7px; border-top:1px solid var(--linha); }
+
+  /* ===== Apontamento da OP — visual moderno ===== */
+  .ap-card{ position:relative; max-width:720px; padding:0; border:1px solid rgba(75,75,85,.10); border-radius:22px; overflow:hidden;
+    box-shadow:0 1px 2px rgba(75,75,85,.06), 0 18px 48px -12px rgba(75,75,85,.20); background:var(--surface); }
+  .ap-card::before{ content:""; display:block; height:5px; background:var(--ap-cor,#d4930d); }
+  .ap-card > *{ margin-left:28px; margin-right:28px; }
+  .ap-card > .ap-h{ margin:0; padding:24px 28px 20px; border-bottom:0 !important;
+    background:linear-gradient(180deg, color-mix(in srgb,var(--ap-cor,#d4930d) 9%, #fff) 0%, rgba(255,255,255,0) 100%); }
+  .ap-card > .ap-obs{ margin-top:2px; }
+  .ap-card > .ap-info{ margin-top:0; }
+  .ap-card > :last-child{ margin-bottom:28px; }
+  .ap-lbl{ font-size:10.5px; letter-spacing:.12em; }
+  .ap-num{ font-size:32px; line-height:1.1; margin-top:4px; letter-spacing:.03em; }
+  .ap-st{ font-size:12.5px; padding:8px 15px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 25%,transparent); }
+  .ap-st .dot{ width:8px; height:8px; border-radius:50%; box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent); }
+
+  /* Observação da OP (destaque) */
+  .ap-obs{ display:flex; gap:14px; align-items:flex-start; padding:15px 18px; margin-bottom:18px; border-radius:14px;
+    background:linear-gradient(135deg,#fff8dc 0%,#fff1c2 100%); border:1px solid #f0d77a; box-shadow:0 4px 14px -6px rgba(212,147,13,.45); }
+  .ap-obs-ic{ flex:0 0 34px; width:34px; height:34px; display:grid; place-items:center; }
+  .ap-obs-ic .sc-alerta{ width:34px; height:34px; margin:0; vertical-align:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .ap-obs-k{ font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8a5a13; }
+  .ap-obs-t{ font-size:15.5px; font-weight:600; line-height:1.45; color:#3b2d0a; margin-top:3px; white-space:pre-wrap; word-break:break-word; }
+
+  /* Grade de dados em "chips" suaves */
+  .ap-info{ gap:10px; padding:4px 0 18px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .ai{ background:#f7f6f1; border:1px solid #ecebe3; border-radius:12px; padding:11px 14px; min-width:0; }
+  .ai span{ font-size:9.5px; letter-spacing:.1em; }
+  .ai b{ font-size:14.5px; margin-top:4px; line-height:1.35; word-break:break-word; }
+
+  .ap-fora{ border-radius:12px; }
+
+  /* Bloco "iniciada por / início / decorrido" */
+  .ap-and{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; padding:16px 18px; border-radius:14px;
+    background:linear-gradient(135deg,#fffaf0,#fdf1dc); border:1px solid #f0dfba; margin-bottom:14px; }
+  .aa-l span{ display:block; font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#9a6a1a; }
+  .aa-l b{ display:block; font-size:15px; margin-top:4px; color:var(--texto); }
+  .aa-l b.aa-t{ font-size:24px; font-weight:800; letter-spacing:-.01em; color:#b87a0c; font-variant-numeric:tabular-nums; }
+  .ap-and.pausado{ background:linear-gradient(135deg,#f6f4fb,#efecf7); border-color:#ddd6ea; }
+
+  .ap-pausas{ border-radius:14px; background:#fbfaf7; }
+  .ap-pausado{ border-radius:14px; }
+
+  /* Seletor de funcionários */
+  .ap-l{ letter-spacing:.1em; font-size:10.5px; }
+  .func-grid{ gap:10px; }
+  .func-b{ padding:11px 18px 11px 14px; border-radius:999px; border:1.5px solid var(--linha); background:#fff;
+    transition:transform .12s, box-shadow .15s, border-color .15s, background .15s; }
+  .func-b:hover{ border-color:#b9b9ae; box-shadow:0 4px 12px -4px rgba(75,75,85,.25); transform:translateY(-1px); }
+  .func-b.on{ box-shadow:0 8px 18px -6px rgba(152,36,36,.55); }
+  .fb-ck{ border-radius:50%; }
+  .func-b.on .fb-ck::after{ left:4.6px; top:1.2px; }
+
+  /* Botões de ação */
+  .ap-btn{ border-radius:14px; padding:17px 18px; font-size:16.5px; letter-spacing:.01em;
+    transition:transform .12s, box-shadow .18s, filter .15s; box-shadow:0 10px 22px -10px rgba(0,0,0,.45); }
+  .ap-btn:not(:disabled):hover{ transform:translateY(-2px); filter:brightness(1.05); }
+  .ap-btn:not(:disabled):active{ transform:translateY(0) scale(.99); }
+  .ap-ini{ background:linear-gradient(180deg,#38a054,#2a7f3f); }
+  .ap-fim{ background:linear-gradient(180deg,#b02e2e,#8a1f1f); }
+  .ap-pau{ background:linear-gradient(180deg,#8678b8,#6f629f); }
+  .ap-ret{ background:linear-gradient(180deg,#38a054,#2a7f3f); }
+  .ap-ini:hover,.ap-fim:hover,.ap-pau:hover,.ap-ret:hover{ background-blend-mode:normal; }
+  .ap-duplo{ gap:12px; }
+  .ap-dica{ text-align:center; font-size:12px; color:var(--muted); margin:14px 0 0; }
+
+  /* Card do quadro de andamento: ícone de alerta quando a OP tem observação */
+  .and-c .ac-obs{ display:inline-flex; align-items:center; margin-left:auto; }
+  .and-c .ac-obs .sc-alerta{ width:20px; height:20px; margin:0; vertical-align:0; }
+  .and-c .ac-t{ gap:8px; justify-content:flex-start; }
+  .and-c .ac-t .and-pill-pausa{ margin-left:auto; }
+  .and-c .ac-t .ac-obs + .and-pill-pausa{ margin-left:6px; }
+  .and-c .ac-obs-t{ display:block; margin-top:6px; padding:5px 8px; border-radius:7px; background:#fff8dc; border:1px solid #f0d77a;
+    font-size:11.5px; font-weight:600; color:#6b4d0a; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  @media(max-width:560px){
+    .ap-card > *{ margin-left:18px; margin-right:18px; }
+    .ap-card > .ap-h{ padding:20px 18px 16px; }
+    .ap-num{ font-size:26px; }
+    .ap-duplo{ grid-template-columns:1fr; }
+  }
+
+  .sc-alerta{ width:18px; height:18px; vertical-align:-4px; margin-right:6px; }
   .app-tot b{ color:#7a6ea8; font-size:13px; }
   .ap-dica{ text-align:center; font-size:12px; color:var(--muted); margin-top:11px; }
   .ap-and{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; background:#fdf9f0;
@@ -2428,6 +2511,7 @@
 
   /* ================= 4. APONTAMENTO ================= */
   let bipBuf='', bipT=null, apFuncs=[];
+  const ALERTA_SVG='<svg class="sc-alerta" viewBox="0 0 24 24" aria-hidden="true"><path style="fill:#f5c400;stroke:#1c1c1c;stroke-width:2;stroke-linejoin:round" d="M12 2.6 22 20.4H2Z"/><rect style="fill:#1c1c1c;stroke:none" x="11" y="8.6" width="2" height="6" rx="1"/><circle style="fill:#1c1c1c;stroke:none" cx="12" cy="17.2" r="1.15"/></svg>';
   function renderApont(){
     TELA='apont'; apontOP=null; apFuncs=[];
     view.innerHTML=`<div class="page">
@@ -2467,7 +2551,9 @@
               const pausada=stOp(o)==='pausada';
               return `<button class="and-c${pausada?' and-c-pausada':''}" style="--sc:${S.cor}" onclick="abrirApont('${o.id}')">
                 <div class="ac-t"><span class="op-num">${escHtml(o.numero)}</span>
+                  ${(o.obs||'').trim()?`<span class="ac-obs" title="Esta OP tem observação">${ALERTA_SVG}</span>`:''}
                   ${pausada?'<span class="and-pill-pausa">pausada</span>':''}</div>
+                ${(o.obs||'').trim()?`<span class="ac-obs-t">${escHtml(o.obs)}</span>`:''}
                 ${opClienteAmbiente(o)?`<div class="ac-cli">${escHtml(opClienteAmbiente(o))}</div>`:''}
                 <div class="ac-f">${escHtml(funcResumo(o,'inicio'))} · desde ${fmtHora(o.inicio&&o.inicio.em)}</div>
                 <div class="ac-tm">${fmtMin(tempoLiquido(o,new Date().toISOString()))} ${htmlLeadMini(o)}</div>
@@ -2506,13 +2592,18 @@
         <p class="page-sub">PCP · Ordens de Produção</p></div>
         <button class="btn btn-ghost" onclick="renderApont()">Voltar</button></div>
 
-      <div class="ap-card">
+      <div class="ap-card" style="--ap-cor:${v.cor}">
         <div class="ap-h" style="border-color:${v.cor}">
           <div><span class="ap-lbl">Ordem de Produção</span>
             <div class="ap-num">${escHtml(o.numero)}</div></div>
           <div class="ap-st" style="background:${v.cor}18;color:${v.cor}">
             <span class="dot" style="background:${v.cor}"></span>${v.label}</div>
         </div>
+        ${(o.obs||'').trim()?`<div class="ap-obs" role="note">
+          <div class="ap-obs-ic">${ALERTA_SVG}</div>
+          <div><div class="ap-obs-k">Observação da OP</div>
+            <div class="ap-obs-t">${escHtml(o.obs)}</div></div>
+        </div>`:''}
         <div class="ap-info">
           <div class="ai"><span>Projeto</span><b>${escHtml(o.projeto)}</b></div>
           <div class="ai"><span>Lote</span><b>${escHtml(o.lote)||'—'}</b></div>
@@ -2524,7 +2615,7 @@
                  ? (o.projetosLote||[]).map(r=>escHtml(r.projeto)+(r.cliente?' ('+escHtml(r.cliente)+')':'')).join(', ')
                  : (o.projetosLote||[]).map(r=>[r.cliente,r.ambiente].filter(Boolean).map(escHtml).join(' · ')).join(' | '))
               : '—'}</b></div>
-          <div class="ai"><span>Jornada</span><b>${fmtJornada(o.jornada)}</b></div>
+          <div class="ai wide"><span>Jornada</span><b>${fmtJornada(o.jornada)}</b></div>
         </div>
 
         ${fora?`<div class="ap-fora">
@@ -2984,7 +3075,6 @@
   /* ===== Navegação ===== */
   const ABAS=[
     {id:'apont', t:'Apontamento', fn:()=>renderApont()},
-    {id:'painel', t:'Painel de Controle', fn:()=>renderPainel()},
     {id:'ops', t:'Ordens de Produção', fn:()=>renderOPs()},
     {id:'acomp', t:'Acompanhamento', fn:()=>renderAcompOP()},
     {id:'lead', t:'Lead time', fn:()=>renderLead()},
