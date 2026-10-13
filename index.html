@@ -712,7 +712,8 @@
   .and-kb-head{ display:block; padding:9px 12px 10px; border-radius:11px 11px 0 0; border-bottom:2px solid var(--sc,var(--vermelho)); }
   .and-kb-grupo{ font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--sc,var(--muted)); margin-bottom:2px; }
   .and-kb-linha{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .and-kb-linha .kb-nome{ color:var(--texto); }
+  .and-kb-linha .kb-nome{ color:var(--texto); display:flex; align-items:center; }
+  .and-ic{ width:17px; height:17px; flex:none; margin-right:7px; color:var(--sc,var(--muted)); }
   .and-kb-body{ padding:9px; display:flex; flex-direction:column; gap:8px; }
   .and-c{ text-align:left; font:inherit; background:#fff; border:1px solid var(--linha); border-left:3px solid var(--sc,#d4930d);
     border-radius:10px; padding:13px 15px; cursor:pointer; transition:box-shadow .15s; }
@@ -2532,6 +2533,11 @@
     </div>`;
     setTimeout(()=>{const i=document.getElementById('bipIn'); if(i) i.focus();},60);
   }
+  const ICONES_ATIV={"medição técnica": "<path d=\"M5.5 5.5h9a2.5 2.5 0 0 1 2.5 2.5v9H5.5a2.5 2.5 0 0 1-2.5-2.5V8a2.5 2.5 0 0 1 2.5-2.5z\" transform=\"translate(0 1)\"/><circle cx=\"9.5\" cy=\"13\" r=\"2.4\"/><path d=\"M17 15.5h4.5v3H17M19.2 15.5v1.4\"/>", "liberado do pcp": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M12 12l8-4.5M12 12v9M12 12L4 7.5\"/>", "agrupamento do lote": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4\" rx=\"1\"/><path d=\"M8.5 11h7M8.5 15h5\"/>", "corte": "<path d=\"M12.0 4.4 L16.9 3.1 L15.9 5.5 L16.5 5.9 L21.2 7.7 L19.0 9.0 L19.2 9.7 L22.0 13.9 L19.4 13.7 L19.2 14.3 L19.0 19.5 L17.0 17.7 L16.5 18.1 L13.2 22.1 L12.7 19.6 L12.0 19.6 L7.1 20.9 L8.1 18.5 L7.5 18.1 L2.8 16.3 L5.0 15.0 L4.8 14.3 L2.0 10.1 L4.6 10.3 L4.8 9.7 L5.0 4.5 L7.0 6.3 L7.5 5.9 L10.8 1.9 L11.3 4.4Z\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/>", "laminado": "<circle cx=\"10\" cy=\"11.5\" r=\"7\"/><circle cx=\"10\" cy=\"11.5\" r=\"2.4\"/><path d=\"M10 18.5h11\"/>", "usinagem": "<path d=\"M9 2.5h6v5H9z\"/><path d=\"M10 7.5v10l2 3.5 2-3.5v-10\"/><path d=\"M10 10.5l4 1.8M10 14l4 1.8\"/>", "montagem": "<path d=\"M19.8 12L17 14.8 9.2 7l2.8-2.8z\"/><path d=\"M13.1 10.9L4.5 19.5\"/>", "pintura": "<path d=\"M20.5 3.5L12 12\"/><path d=\"M9.5 11.5c2.8-.4 4.8 1.7 4 4.5-.8 2.8-4 4.5-8 4.5 1.2-1.2 1.4-2.5 1.2-3.7-.3-2 .6-4.8 2.8-5.3z\"/>", "expedição": "<path d=\"M5 17.5H2.5v-11h11v11M9 17.5h6M13.5 10h4l3 3.5v4H19\"/><circle cx=\"7\" cy=\"17.5\" r=\"2\"/><circle cx=\"17\" cy=\"17.5\" r=\"2\"/>", "montagem externa": "<rect x=\"3\" y=\"6\" width=\"12\" height=\"6\" rx=\"2\"/><path d=\"M15 7.5h3.5v3H15M18.5 9h3\"/><path d=\"M6.5 12l-1.2 7.5h5L11.5 12M4.5 19.5h8\"/>", "lotes agrupados": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4\" rx=\"1\"/><path d=\"M8.5 11h7M8.5 15h5\"/>"};
+  function iconeAtiv(nome){
+    const p=ICONES_ATIV[String(nome||'').trim().toLowerCase()]; if(!p) return '';
+    return `<svg class="and-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  }
   function andamentoPorSetor(){
     const todas=OPS.filter(o=>['parcial','pausada'].includes(stOp(o)));
     const cols=Object.values(OP_SETORES).map(S=>{
@@ -2544,7 +2550,7 @@
         return `<div class="and-kb-col" style="--sc:${S.cor}">
           <div class="kb-head and-kb-head">
             <div class="and-kb-grupo">${escHtml(S.nome)}</div>
-            <div class="and-kb-linha"><span class="kb-nome">${escHtml(at)}</span><span class="kb-qtd">${lista.length}</span></div>
+            <div class="and-kb-linha"><span class="kb-nome">${iconeAtiv(at)}${escHtml(at)}</span><span class="kb-qtd">${lista.length}</span></div>
           </div>
           <div class="and-kb-body">
             ${lista.map(o=>{
