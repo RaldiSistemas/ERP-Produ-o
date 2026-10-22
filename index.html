@@ -985,6 +985,156 @@
   .tbl-lote td{ padding:6px 8px; font-size:12.5px; }
 
   
+  .av{ position:relative; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; overflow:hidden;
+    background:#e9d6d6; color:var(--vermelho); font-size:12px; font-weight:700; flex:0 0 auto; border:2px solid #fff; box-shadow:0 0 0 1px var(--linha); }
+  .av b{ font-weight:700; letter-spacing:.3px; }
+  .av img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .av-sm{ width:24px; height:24px; font-size:9.5px; border-width:1.5px; }
+  .av-lg{ width:84px; height:84px; font-size:24px; border-width:3px; }
+  .av-mais{ background:#ececef; color:var(--muted); }
+  .av-stack{ display:inline-flex; align-items:center; }
+  .av-stack .av + .av{ margin-left:-8px; }
+  .and-c .ac-fn{ display:flex; align-items:center; gap:8px; }
+  .and-c .ac-fn > span:last-child{ min-width:0; }
+  .tu-av{ display:inline-flex; }
+  .tu-av:empty{ display:none; }
+  .us-foto{ display:flex; align-items:center; gap:14px; }
+  .us-foto .us-btns{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+  .ap-user{ display:flex; align-items:center; gap:10px; margin-left:auto; }
+  .ap-user[hidden]{ display:none; }
+  .ap-user-t{ display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+  .ap-user-t b{ font-size:13.5px; font-weight:600; color:var(--texto); }
+  .ap-user-t span{ font-size:11.5px; color:var(--muted); }
+  .ap-head-dir{ display:flex; align-items:center; gap:16px; }
+  .func-b .av-sm{ border-color:rgba(255,255,255,.85); }
+  @media(max-width:560px){ .ap-user-t{ display:none; } }
+  @media print{ .ap-user{ display:none !important; } }
+  .us-pill{ display:inline-block; padding:2px 9px; border-radius:20px; background:rgba(152,36,36,.09); color:var(--vermelho); font-size:11.5px; font-weight:600; }
+
+
+  /* Filas do Kanban de apontamento (Lotes agrupados / No rolete): só espera, nada é apontado aqui */
+  .and-kb-col.fila{ border-style:dashed; background:#eeede6; }
+  .and-fila-c{ cursor:default; }
+  .and-fila-c:hover{ box-shadow:none; }
+  .and-fila-c .ac-cli{ white-space:normal; }
+  /* Setas laterais do Kanban de apontamento (ficam na altura da tela, sem precisar descer até a barra de rolagem) */
+  .and-wrap{ position:relative; }
+  .and-nav{ position:sticky; top:calc(50vh - 22px); height:0; z-index:20; pointer-events:none; }
+  .and-arr{ position:absolute; top:0; width:34px; height:34px; padding:0; border:1px solid var(--linha); border-radius:50%;
+    background:rgba(255,255,255,.92); color:var(--muted); cursor:pointer; pointer-events:auto; line-height:0;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(75,75,85,.16);
+    backdrop-filter:blur(3px); transition:background .15s, color .15s, border-color .15s, box-shadow .15s; }
+  .and-arr svg{ width:16px; height:16px; display:block; }
+  .and-arr:hover{ background:var(--vermelho); border-color:var(--vermelho); color:#fff; box-shadow:0 4px 12px rgba(152,36,36,.28); }
+  .and-arr:active{ transform:scale(.94); }
+  .and-arr.l{ left:-6px; } .and-arr.l svg{ transform:scaleX(-1); }
+  .and-arr.r{ right:-6px; }
+  .and-arr.oculta{ display:none; }
+  /* Card de lote clicável (fila Lotes agrupados) */
+  .and-fila-c.clicavel{ cursor:pointer; }
+  .and-fila-c.clicavel:hover{ box-shadow:0 6px 16px rgba(75,75,85,.18); }
+  .and-dica{ font-size:10.5px; color:var(--vermelho); font-weight:700; margin-top:6px; }
+  .lf-proj{ border:1px solid var(--linha); border-left:3px solid #5b7c99; border-radius:10px; padding:10px 12px; margin-bottom:9px; background:var(--surface); }
+  .lf-proj .lf-n{ font-family:ui-monospace,monospace; font-weight:700; font-size:14px; color:var(--vermelho); }
+  .lf-proj .lf-c{ font-weight:700; font-size:13.5px; margin-top:3px; }
+  .lf-proj ul{ margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--texto); }
+  .and-kb-col.fila .and-vazio{ font-size:12px; color:var(--muted); text-align:center; padding:14px 6px; }
+
+  /* ===== Checklist de liberação ===== */
+  .chk-ov{ position:fixed; inset:0; z-index:110; background:var(--content); display:none; flex-direction:column; }
+  .chk-ov.open{ display:flex; animation:chkIn .25s ease; }
+  @keyframes chkIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+  .chk-top{ display:flex; align-items:center; gap:18px; padding:12px 22px; background:#fff; border-bottom:1px solid var(--linha); }
+  .chk-tl{ display:flex; flex-direction:column; gap:2px; }
+  .chk-tl h2{ font-size:17px; font-weight:700; color:var(--texto); }
+  .chk-tag{ font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--vermelho); }
+  .chk-prog{ flex:1; display:flex; align-items:center; gap:12px; max-width:520px; margin-left:auto; }
+  .chk-acts .chk-bar{ flex:1; height:8px; border-radius:99px; background:rgba(75,75,85,.12); overflow:hidden; }
+  .chk-acts .chk-bar i{ display:block; height:100%; width:0; background:var(--vermelho); border-radius:99px; transition:width .3s ease, background .3s; }
+  #chkCnt{ font-size:12.5px; font-weight:600; white-space:nowrap; min-width:88px; text-align:right; }
+  .chk-main{ flex:1; overflow-y:auto; padding:22px 16px 40px; }
+  .chk-col{ max-width:880px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .chk-card{ background:#fff; border-radius:14px; border:1px solid var(--linha); padding:18px 20px; }
+  .chk-infs{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px 18px; padding-bottom:14px; border-bottom:1px solid var(--linha); }
+  .chk-inf span{ display:block; font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .chk-inf b{ font-size:14px; font-weight:600; }
+  .chk-flds{ display:grid; grid-template-columns:1fr 1fr 150px; gap:12px; margin-top:14px; }
+  .chk-f span{ display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:5px; }
+  .chk-f span i{ color:var(--vermelho); font-style:normal; }
+  .chk-f input{ width:100%; font:inherit; font-size:14px; padding:10px 12px; border:1.5px solid var(--linha); border-radius:9px; background:#fafaf7; color:var(--texto); outline:none; transition:border-color .15s, box-shadow .15s; }
+  .chk-f input:focus{ border-color:var(--vermelho); box-shadow:0 0 0 3px rgba(152,36,36,.12); background:#fff; }
+  .chk-f.err input{ border-color:#b3261e; background:#fdf3f2; }
+  .chk-dica{ font-size:12.5px; color:var(--muted); margin-top:14px; line-height:1.45; }
+  .chk-sec{ background:#fff; border-radius:14px; border:1px solid var(--linha); overflow:hidden; }
+  .chk-sh{ width:100%; display:flex; align-items:center; gap:12px; padding:14px 18px; border:0; background:transparent; font:inherit; cursor:pointer; text-align:left; color:var(--texto); }
+  .chk-sh:hover{ background:#fafaf7; }
+  .chk-snum{ width:26px; height:26px; border-radius:50%; background:rgba(75,75,85,.1); display:grid; place-items:center; font-size:12px; font-weight:700; flex:none; }
+  .chk-st{ flex:1; font-size:15px; font-weight:700; }
+  .chk-scnt{ font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; background:rgba(75,75,85,.09); }
+  .chk-car{ width:18px; height:18px; transition:transform .2s; color:var(--muted); }
+  .chk-sec.closed .chk-car{ transform:rotate(-90deg); }
+  .chk-sec.closed .chk-sb{ display:none; }
+  .chk-sec.done .chk-snum{ background:#2f8f46; color:#fff; }
+  .chk-sec.done .chk-scnt{ background:#e3f3e7; color:#23723a; }
+  .chk-it{ display:grid; grid-template-columns:30px 1fr auto; gap:12px; align-items:start; padding:12px 18px; border-top:1px solid var(--linha); border-left:4px solid transparent; transition:background .15s, border-color .15s; }
+  .chk-it.is-ok{ border-left-color:#2f8f46; background:#f6fbf7; }
+  .chk-it.is-na{ border-left-color:#9a9aa4; background:#f7f7f5; }
+  .chk-it.pend{ border-left-color:#b3261e; background:#fdf3f2; }
+  .chk-n{ font-size:12px; font-weight:700; color:var(--muted); padding-top:3px; font-variant-numeric:tabular-nums; }
+  .chk-tx{ font-size:14px; line-height:1.45; padding-top:1px; }
+  .chk-ob{ display:none; margin-top:8px; }
+  .chk-ob.open{ display:block; }
+  .chk-ob textarea{ width:100%; font:inherit; font-size:13px; padding:8px 10px; border:1.5px solid var(--linha); border-radius:8px; resize:vertical; outline:none; background:#fff; }
+  .chk-ob textarea:focus{ border-color:var(--vermelho); }
+  .chk-acts{ display:flex; gap:6px; }
+  .chk-acts .chk-b{ font:inherit; font-size:12.5px; font-weight:700; border:1.5px solid var(--linha); background:#fff; color:var(--texto); border-radius:99px; padding:7px 13px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all .12s; }
+  .chk-acts .chk-b svg{ width:14px; height:14px; }
+  .chk-acts .chk-b:hover{ border-color:rgba(75,75,85,.4); }
+  .chk-acts .chk-b.ok.on{ background:#2f8f46; border-color:#2f8f46; color:#fff; }
+  .chk-acts .chk-b.na.on{ background:#7b7b85; border-color:#7b7b85; color:#fff; }
+  .chk-acts .chk-b.obs{ padding:7px 9px; }
+  .chk-acts .chk-b.obs.has{ border-color:var(--vermelho); color:var(--vermelho); background:#fbeeee; }
+  .chk-foot{ display:flex; align-items:center; gap:10px; padding:12px 22px; background:#fff; border-top:1px solid var(--linha); }
+  .chk-fim{ opacity:.55; transition:opacity .2s; }
+  .chk-fim.ready{ opacity:1; background:#2f8f46; }
+  @media (max-width:720px){
+    .chk-infs{ grid-template-columns:1fr 1fr; } .chk-flds{ grid-template-columns:1fr; }
+    .chk-it{ grid-template-columns:24px 1fr; } .chk-acts{ grid-column:2; }
+    .chk-top{ flex-wrap:wrap; gap:8px 14px; } .chk-prog{ order:3; flex-basis:100%; max-width:none; }
+    .chk-foot{ flex-wrap:wrap; }
+  }
+  /* folha impressa */
+  .chkp{ background:#fff; width:min(820px,100%); padding:14mm 12mm; font-size:11px; color:#222; border-radius:6px; }
+  .cp-top{ display:flex; align-items:center; gap:14px; border-bottom:2.5px solid #982424; padding-bottom:9px; margin-bottom:10px; }
+  .cp-top img{ height:34px; }
+  .cp-tt{ flex:1; } .cp-tt h1{ font-size:19px; color:#982424; line-height:1.1; } .cp-tt span{ font-size:10.5px; color:#666; }
+  .cp-op{ text-align:right; } .cp-op span{ display:block; font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:#666; } .cp-op b{ font-size:18px; font-family:ui-monospace,Consolas,monospace; }
+  .cp-grid{ display:grid; grid-template-columns:repeat(3,1fr); border:1px solid #bbb; margin-bottom:10px; }
+  .cp-i{ padding:5px 8px; border-right:1px solid #ddd; border-bottom:1px solid #ddd; }
+  .cp-i.w{ grid-column:span 2; }
+  .cp-i span{ display:block; font-size:8.5px; letter-spacing:.06em; text-transform:uppercase; color:#777; font-weight:700; }
+  .cp-i b{ font-size:12px; font-weight:600; }
+  .cp-tbl{ width:100%; border-collapse:collapse; }
+  .cp-tbl th{ background:#f0f0ee; font-size:9px; text-transform:uppercase; letter-spacing:.05em; padding:5px 6px; border:1px solid #bbb; text-align:left; }
+  .cp-tbl td{ border:1px solid #ccc; padding:4px 6px; vertical-align:top; font-size:10.5px; line-height:1.35; }
+  .cp-s td{ background:#982424; color:#fff; font-weight:700; font-size:10.5px; letter-spacing:.03em; }
+  .cp-r{ break-inside:avoid; } .cp-s{ break-after:avoid; }
+  .cp-n{ text-align:center; color:#777; } .cp-c{ text-align:center; vertical-align:middle !important; }
+  .cp-bx{ display:inline-block; width:12px; height:12px; border:1.5px solid #444; border-radius:2px; position:relative; }
+  .cp-bx.on::after{ content:"✓"; position:absolute; left:1px; top:-4px; font-size:13px; font-weight:800; font-style:normal; color:#222; }
+  .cp-o{ margin-top:3px; font-style:italic; color:#555; }
+  .cp-res{ margin-top:8px; font-size:10.5px; font-weight:600; text-align:right; }
+  .cp-ass{ display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:26px; break-inside:avoid; }
+  .cp-ass div{ text-align:center; } .cp-ass span{ display:block; border-bottom:1px solid #333; padding-bottom:3px; font-size:11.5px; min-height:18px; }
+  .cp-ass i{ font-style:normal; font-size:9.5px; color:#666; }
+  @media print{
+    .chk-ov{ display:none !important; }
+    .chkp{ width:100%; padding:0; border-radius:0; }
+    .cp-tbl th,.cp-s td,.cp-bx{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+
+
+  .cp-tbl .cp-r{ font-size:inherit; color:inherit; margin:0; }
 </style>
 </head>
 <body>
@@ -1049,6 +1199,7 @@
         </div>
         <nav class="top-nav" id="nav"></nav>
         <div class="top-dir">
+          <span class="tu-av" id="tuAv"></span>
           <span class="td-user" id="tuMail"></span>
           <button class="td-b" onclick="sairSistema()" title="Sair">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
@@ -1417,17 +1568,25 @@
   // pausas: [{de:ISO, ate:ISO|null, func, por}]
   function pausasDe(o){ const p=o&&o.pausas; return p?(Array.isArray(p)?p:Object.values(p)):[]; }
   function pausaAberta(o){ return pausasDe(o).find(p=>p&&p.de&&!p.ate)||null; }
-  /* Pausas validas para o apontamento atual. Rede de seguranca contra dado
-     sujo (OP resetada/editada que ficou com pausa de um apontamento
-     anterior): pausa encerrada antes do inicio atual e descartada, e pausa
-     que comecou antes do inicio e cortada no inicio. */
+  /* Pausas que valem para o apontamento atual. Rede de segurança contra dado
+     sujo (OP resetada/editada que ficou com pausa de um apontamento anterior):
+     pausa encerrada antes do início atual é descartada, e pausa que começou
+     antes do início é cortada no início. */
+  function pausaImplicita(o){
+    if(!o||stOp(o)!=='pausada'||pausaAberta(o)) return null;
+    let de=(o.inicio&&o.inicio.em)||'';
+    pausasDe(o).forEach(p=>{ if(p&&p.ate&&p.ate>de) de=p.ate; });
+    if(o.editadoEm&&o.editadoEm>de) de=o.editadoEm;
+    return de?{de,ate:null,motivo:'Pausa sem registro',implicita:true}:null;
+  }
   function pausasEfetivas(o){
     const ini=o&&o.inicio&&o.inicio.em;
     const lista=pausasDe(o).filter(p=>p&&p.de);
+    const imp=pausaImplicita(o); if(imp) lista.push(imp);
     if(!ini) return lista;
     return lista.reduce((acc,p)=>{
-      if(p.ate&&p.ate<=ini) return acc;
-      acc.push(p.de<ini?{...p,de:ini}:p);
+      if(p.ate&&p.ate<=ini) return acc;            // pausa de antes do reset
+      acc.push(p.de<ini?{...p,de:ini}:p);          // corta o excedente
       return acc;
     },[]);
   }
@@ -1456,10 +1615,11 @@
   }
   function retomarOP(id){
     const o=OPS.find(x=>x.id===id); if(!o) return;
-    const ab=pausaAberta(o);
+    const real=pausaAberta(o), imp=real?null:pausaImplicita(o), ab=real||imp;
     if(!ab){ toast('Esta OP não está pausada'); return; }
     const agora=new Date().toISOString();
     const lista=pausasDe(o).map(p=>(p===ab||(p.de===ab.de&&!p.ate))?{...p,ate:agora}:p);
+    if(imp) lista.push({de:imp.de,ate:agora,motivo:imp.motivo,func:'',por:usuarioAtual()});
     db.ref('ops/'+id).update({status:'parcial',pausas:lista})
       .then(()=>{ toast('OP retomada'); })
       .catch(e=>toast('Erro: '+e.message));
@@ -2510,14 +2670,48 @@
   function impMarcar(id,on){ on?impSel.add(id):impSel.delete(id); renderImprimir(); }
   function imprimirSelecionadas(){ imprimirOPs([...impSel]); }
 
+
+  /* ===== Usuários / avatares (fotos de perfil) ===== */
+  let USUARIOS=[];
+  function normTxt(t){ return String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function iniciaisDe(nome){ const p=String(nome||'').trim().split(/\s+/).filter(Boolean); if(!p.length) return '?';
+    return (p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase(); }
+  function usuarioLogadoReg(){ const e=((auth.currentUser&&auth.currentUser.email)||'').toLowerCase(); return e?USUARIOS.find(u=>u.email===e)||null:null; }
+  function usuarioPorFunc(nome){ const n=normTxt(nome); if(!n) return null;
+    return USUARIOS.find(u=>normTxt(u.funcEquipe)===n)||USUARIOS.find(u=>normTxt(u.nome)===n)||null; }
+  function avatarHtml(u,nomeFallback,cls){
+    const nome=(u&&u.nome)||nomeFallback||'';
+    const tip=escHtml(nome+(u&&u.funcao?' · '+u.funcao:''));
+    const img=(u&&u.foto)?`<img src="${escHtml(u.foto)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+    return `<span class="av ${cls||''}" title="${tip}"><b>${escHtml(iniciaisDe(nome))}</b>${img}</span>`;
+  }
+  function bolinhasFuncs(o){
+    const l=funcsDe(o,'inicio'); if(!l.length) return '';
+    const MAX=4;
+    return `<span class="av-stack">${l.slice(0,MAX).map(n=>avatarHtml(usuarioPorFunc(n),n,'av-sm')).join('')}`+
+      `${l.length>MAX?`<span class="av av-sm av-mais" title="${escHtml(l.slice(MAX).join(', '))}"><b>+${l.length-MAX}</b></span>`:''}</span>`;
+  }
+  function atualizarAvatarTopo(){
+    const u=usuarioLogadoReg();
+    const el=document.getElementById('tuAv');
+    if(el) el.innerHTML=u?avatarHtml(u,u.nome,''):'';
+    document.querySelectorAll('.ap-user').forEach(x=>{ x.outerHTML=apUserHtml(); });
+  }
+  function apUserHtml(){
+    const u=usuarioLogadoReg(), email=(auth.currentUser&&auth.currentUser.email)||'';
+    const nome=(u&&u.nome)||email; if(!nome) return '<span class="ap-user" hidden></span>';
+    return `<div class="ap-user">${avatarHtml(u,nome,'')}<div class="ap-user-t"><b>${escHtml(nome)}</b>${u&&u.funcao?`<span>${escHtml(u.funcao)}</span>`:''}</div></div>`;
+  }
+
   /* ================= 4. APONTAMENTO ================= */
   let bipBuf='', bipT=null, apFuncs=[];
   const ALERTA_SVG='<svg class="sc-alerta" viewBox="0 0 24 24" aria-hidden="true"><path style="fill:#f5c400;stroke:#1c1c1c;stroke-width:2;stroke-linejoin:round" d="M12 2.6 22 20.4H2Z"/><rect style="fill:#1c1c1c;stroke:none" x="11" y="8.6" width="2" height="6" rx="1"/><circle style="fill:#1c1c1c;stroke:none" cx="12" cy="17.2" r="1.15"/></svg>';
   function renderApont(){
     TELA='apont'; apontOP=null; apFuncs=[];
+    const _kOld=document.getElementById('andKanban'), _sx=_kOld?_kOld.scrollLeft:0;
     view.innerHTML=`<div class="page">
       <div class="page-head"><div><h1 class="page-title">Apontamento</h1>
-        <p class="page-sub">Bipe o código de barras da OP ou digite o número</p></div></div>
+        <p class="page-sub">Bipe o código de barras da OP ou digite o número</p></div>${apUserHtml()}</div>
       <div class="bip-box">
         <div class="bip-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <path d="M3 6V4h3M21 6V4h-3M3 18v2h3M21 18v2h-3"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></div>
@@ -2526,13 +2720,16 @@
         <input class="bip-in" id="bipIn" autocomplete="off" placeholder="287801001"
           onkeydown="if(event.key==='Enter'){event.preventDefault();lerBip(this.value);this.value='';}">
       </div>
-      ${OPS.filter(o=>['parcial','pausada'].includes(stOp(o))).length?`
+      ${(OPS.some(o=>['parcial','pausada'].includes(stOp(o)))||lotesAgrupadosFila().length||roleteFila().length)?`
       <section class="fs" style="margin-top:20px"><h3 class="fs-title">Em andamento agora</h3>
         ${andamentoPorSetor()}
       </section>`:''}
     </div>`;
+    const _kNew=document.getElementById('andKanban'); if(_kNew&&_sx) _kNew.scrollLeft=_sx;
+    andNavAtualizar(); setTimeout(andNavAtualizar,150);
     setTimeout(()=>{const i=document.getElementById('bipIn'); if(i) i.focus();},60);
   }
+  // ícones minimalistas (traço) no topo de cada coluna do Kanban de apontamento
   const ICONES_ATIV={"medição técnica": "<path d=\"M5.5 5.5h9a2.5 2.5 0 0 1 2.5 2.5v9H5.5a2.5 2.5 0 0 1-2.5-2.5V8a2.5 2.5 0 0 1 2.5-2.5z\" transform=\"translate(0 1)\"/><circle cx=\"9.5\" cy=\"13\" r=\"2.4\"/><path d=\"M17 15.5h4.5v3H17M19.2 15.5v1.4\"/>", "liberado do pcp": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M12 12l8-4.5M12 12v9M12 12L4 7.5\"/>", "agrupamento do lote": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4\" rx=\"1\"/><path d=\"M8.5 11h7M8.5 15h5\"/>", "corte": "<path d=\"M12.0 4.4 L16.9 3.1 L15.9 5.5 L16.5 5.9 L21.2 7.7 L19.0 9.0 L19.2 9.7 L22.0 13.9 L19.4 13.7 L19.2 14.3 L19.0 19.5 L17.0 17.7 L16.5 18.1 L13.2 22.1 L12.7 19.6 L12.0 19.6 L7.1 20.9 L8.1 18.5 L7.5 18.1 L2.8 16.3 L5.0 15.0 L4.8 14.3 L2.0 10.1 L4.6 10.3 L4.8 9.7 L5.0 4.5 L7.0 6.3 L7.5 5.9 L10.8 1.9 L11.3 4.4Z\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/>", "laminado": "<circle cx=\"10\" cy=\"11.5\" r=\"7\"/><circle cx=\"10\" cy=\"11.5\" r=\"2.4\"/><path d=\"M10 18.5h11\"/>", "usinagem": "<path d=\"M9 2.5h6v5H9z\"/><path d=\"M10 7.5v10l2 3.5 2-3.5v-10\"/><path d=\"M10 10.5l4 1.8M10 14l4 1.8\"/>", "montagem": "<path d=\"M19.8 12L17 14.8 9.2 7l2.8-2.8z\"/><path d=\"M13.1 10.9L4.5 19.5\"/>", "pintura": "<path d=\"M20.5 3.5L12 12\"/><path d=\"M9.5 11.5c2.8-.4 4.8 1.7 4 4.5-.8 2.8-4 4.5-8 4.5 1.2-1.2 1.4-2.5 1.2-3.7-.3-2 .6-4.8 2.8-5.3z\"/>", "expedição": "<path d=\"M5 17.5H2.5v-11h11v11M9 17.5h6M13.5 10h4l3 3.5v4H19\"/><circle cx=\"7\" cy=\"17.5\" r=\"2\"/><circle cx=\"17\" cy=\"17.5\" r=\"2\"/>", "montagem externa": "<rect x=\"3\" y=\"6\" width=\"12\" height=\"6\" rx=\"2\"/><path d=\"M15 7.5h3.5v3H15M18.5 9h3\"/><path d=\"M6.5 12l-1.2 7.5h5L11.5 12M4.5 19.5h8\"/>", "lotes agrupados": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4\" rx=\"1\"/><path d=\"M8.5 11h7M8.5 15h5\"/>"};
   function iconeAtiv(nome){
     const p=ICONES_ATIV[String(nome||'').trim().toLowerCase()]; if(!p) return '';
@@ -2540,9 +2737,11 @@
   }
   function andamentoPorSetor(){
     const todas=OPS.filter(o=>['parcial','pausada'].includes(stOp(o)));
+    // filas (sem apontamento) entram na ordem do fluxo: Lotes agrupados depois do APOIO, No rolete depois da Sublinha
+    const fila={APOIO:colFilaAgrupados(), SL:colFilaRolete()};
     const cols=Object.values(OP_SETORES).map(S=>{
       const doSetor=todas.filter(o=>o.setor===S.sigla);
-      if(!doSetor.length) return '';
+      if(!doSetor.length) return fila[S.sigla]||'';
       const ativs=[...new Set([...S.atividades,...doSetor.map(o=>o.atividade)])];
       return ativs.map(at=>{
         const lista=doSetor.filter(o=>o.atividade===at);
@@ -2561,14 +2760,146 @@
                   ${pausada?'<span class="and-pill-pausa">pausada</span>':''}</div>
                 ${(o.obs||'').trim()?`<span class="ac-obs-t">${escHtml(o.obs)}</span>`:''}
                 ${opClienteAmbiente(o)?`<div class="ac-cli">${escHtml(opClienteAmbiente(o))}</div>`:''}
-                <div class="ac-f">${escHtml(funcResumo(o,'inicio'))} · desde ${fmtHora(o.inicio&&o.inicio.em)}</div>
+                <div class="ac-f ac-fn">${bolinhasFuncs(o)}<span>${escHtml(funcResumo(o,'inicio'))} · desde ${fmtHora(o.inicio&&o.inicio.em)}</span></div>
                 <div class="ac-tm">${fmtMin(tempoLiquido(o,new Date().toISOString()))} ${htmlLeadMini(o)}</div>
               </button>`;
             }).join('')}
           </div></div>`;
-      }).join('');
+      }).join('')+(fila[S.sigla]||'');
     }).join('');
-    return `<div class="and-kanban">${cols}</div>`;
+    const seta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+    return `<div class="and-wrap">
+      <div class="and-nav">
+        <button class="and-arr l oculta" id="andSetaE" onclick="andRolar(-1)" title="Ver colunas anteriores" aria-label="Voltar">${seta}</button>
+        <button class="and-arr r oculta" id="andSetaD" onclick="andRolar(1)" title="Ver próximas colunas" aria-label="Avançar">${seta}</button>
+      </div>
+      <div class="and-kanban" id="andKanban" onscroll="andNavAtualizar()">${cols}</div></div>`;
+  }
+  function andRolar(d){
+    const k=document.getElementById('andKanban'); if(!k) return;
+    k.scrollBy({left:d*Math.max(260,Math.round(k.clientWidth*0.8)),behavior:'smooth'});
+  }
+  function andNavAtualizar(){
+    const k=document.getElementById('andKanban'); if(!k) return;
+    const e=document.getElementById('andSetaE'), d=document.getElementById('andSetaD');
+    if(e) e.classList.toggle('oculta',k.scrollLeft<=2);
+    if(d) d.classList.toggle('oculta',k.scrollLeft+k.clientWidth>=k.scrollWidth-2);
+  }
+  window.addEventListener('resize',andNavAtualizar);
+
+  /* ===== Filas do Kanban (derivadas das OPs — nada é gravado, nada é apontado) ===== */
+  // LOTES AGRUPADOS: entra quando a OP "Agrupamento do lote" é encerrada; sai quando alguma OP de "Corte" do lote é iniciada.
+  // NO ROLETE: entra quando a OP "Usinagem" do lote é encerrada; o lote se desmembra em um card por projeto;
+  //            cada projeto sai quando alguma OP de "Montagem" dele é iniciada.
+  const COR_FILA='#5b7c99';
+  function filaHa(iso){
+    if(!iso) return '';
+    const m=Math.floor((Date.now()-new Date(iso).getTime())/60000);
+    if(isNaN(m)||m<0) return '';
+    if(m<60) return 'há '+m+' min';
+    if(m<1440) return 'há '+Math.floor(m/60)+' h';
+    return 'há '+Math.floor(m/1440)+' d';
+  }
+  // OPs de apoio podem ser emitidas sem lote (preenchido depois). Sem lote na OP, usa o lote de outra OP do mesmo projeto.
+  function loteDaOP(o){
+    const l=String(o.lote||'').trim(); if(l) return l;
+    const p=String(o.projeto||'').trim(); if(!p) return '';
+    const v=OPS.find(x=>String(x.projeto||'').trim()===p && String(x.lote||'').trim());
+    return v?String(v.lote).trim():'';
+  }
+  function lotesAgrupadosFila(){
+    const porLote=new Map();
+    OPS.filter(o=>o.atividade==='Agrupamento do lote').forEach(o=>{
+      const l=loteDaOP(o); if(!l) return;
+      const g=porLote.get(l)||{lote:l,total:0,feitas:0,em:null,projs:new Set()};
+      g.total++;
+      if(o.projeto) g.projs.add(String(o.projeto).trim());
+      if(stOp(o)==='encerrada'){ g.feitas++; const em=o.fim&&o.fim.em; if(em&&(!g.em||em<g.em)) g.em=em; }
+      porLote.set(l,g);
+    });
+    const corteIniciado=new Set(OPS.filter(o=>o.atividade==='Corte'&&stOp(o)!=='nao').map(o=>String(o.lote||'').trim()));
+    return [...porLote.values()].filter(g=>g.feitas>0 && !corteIniciado.has(g.lote))
+      .sort((a,b)=>String(a.em||'').localeCompare(String(b.em||'')));
+  }
+  function roleteFila(){
+    const porLote=new Map();
+    OPS.forEach(o=>{ const l=String(o.lote||'').trim(); if(!l) return;
+      if(!porLote.has(l)) porLote.set(l,[]); porLote.get(l).push(o); });
+    const montagemIniciada=new Set(OPS.filter(o=>o.atividade==='Montagem'&&stOp(o)!=='nao').map(o=>String(o.projeto||'').trim()));
+    const out=[];
+    porLote.forEach((ops,lote)=>{
+      const usin=ops.filter(o=>o.atividade==='Usinagem'&&stOp(o)==='encerrada')
+        .sort((a,b)=>String(a.fim&&a.fim.em||'').localeCompare(String(b.fim&&b.fim.em||'')))[0];
+      if(!usin) return;
+      const projs=new Map();
+      const add=r=>{ const p=String(r.projeto||'').trim(); if(!p) return;
+        const x=projs.get(p)||{projeto:p,clientes:new Set(),ambientes:new Set()};
+        if(r.cliente) x.clientes.add(r.cliente); if(r.ambiente) x.ambientes.add(r.ambiente);
+        projs.set(p,x); };
+      (usin.projetosLote||[]).forEach(add);
+      // projetos que entraram no lote depois da emissão da OP de usinagem também contam
+      ops.forEach(o=>{ const p=String(o.projeto||'').trim(); if(!p) return;
+        const rs=(o.projetosLote||[]).filter(r=>String(r.projeto||'').trim()===p);
+        if(rs.length) rs.forEach(add); else add({projeto:p}); });
+      projs.forEach(x=>{ if(!montagemIniciada.has(x.projeto)) out.push({projeto:x.projeto,lote,
+        clientes:[...x.clientes], ambientes:[...x.ambientes], em:usin.fim&&usin.fim.em}); });
+    });
+    return out.sort((a,b)=>String(a.em||'').localeCompare(String(b.em||''))||String(a.projeto).localeCompare(String(b.projeto)));
+  }
+  function colFilaHtml(titulo,lista,vazio){
+    return `<div class="and-kb-col fila" style="--sc:${COR_FILA}">
+      <div class="kb-head and-kb-head">
+        <div class="and-kb-grupo">Fila · sem apontamento</div>
+        <div class="and-kb-linha"><span class="kb-nome">${iconeAtiv(titulo)}${titulo}</span><span class="kb-qtd">${lista.length}</span></div>
+      </div>
+      <div class="and-kb-body">${lista.length?lista.join(''):`<div class="and-vazio">${vazio}</div>`}</div></div>`;
+  }
+  function colFilaAgrupados(){
+    return colFilaHtml('Lotes agrupados', lotesAgrupadosFila().map(g=>{
+      const projs=[...g.projs];
+      return `<div class="and-c and-fila-c clicavel" style="--sc:${COR_FILA}" onclick="abrirLoteFila('${escHtml(g.lote).replace(/'/g,'&#39;')}')" title="Clique para ver os clientes e ambientes do lote">
+        <div class="ac-t"><span class="op-num">Lote ${escHtml(g.lote)}</span></div>
+        <div class="ac-cli">${projs.length?projs.length+' projeto(s): '+escHtml(projs.join(', ')):'—'}</div>
+        <div class="ac-f">agrupado ${fmtHora(g.em)} · ${filaHa(g.em)}</div>
+        ${g.feitas<g.total?`<div class="ac-f">${g.feitas}/${g.total} OPs de agrupamento apontadas</div>`:''}
+        <div class="and-dica">Clique para ver clientes e ambientes</div>
+      </div>`;
+    }), 'Nenhum lote aguardando o corte');
+  }
+  // Detalhe do lote: todos os projetos, clientes e ambientes (Painel de Controle + dados gravados nas OPs do lote)
+  function abrirLoteFila(lote){
+    lote=String(lote||'').trim();
+    const projs=new Map();
+    const add=r=>{ const p=String(r.projeto||'').trim(); if(!p) return;
+      const x=projs.get(p)||{projeto:p,clientes:new Set(),ambientes:new Set()};
+      if(r.cliente) x.clientes.add(String(r.cliente).trim());
+      if(r.ambiente) x.ambientes.add(String(r.ambiente).trim());
+      projs.set(p,x); };
+    PAINEL.filter(r=>String(r.lote||'').trim()===lote).forEach(add);
+    OPS.filter(o=>loteDaOP(o)===lote).forEach(o=>{
+      (o.projetosLote||[]).forEach(r=>{ if(r) add(r); });
+      if(o.projeto&&!(o.projetosLote||[]).length) add({projeto:o.projeto});
+    });
+    const lista=[...projs.values()].sort((a,b)=>a.projeto.localeCompare(b.projeto,undefined,{numeric:true}));
+    const totAmb=lista.reduce((n,x)=>n+x.ambientes.size,0);
+    const corpo=lista.length?`<p class="fld-hint" style="margin:0 0 12px">${lista.length} projeto(s) · ${totAmb} ambiente(s)</p>`+
+      lista.map(x=>`<div class="lf-proj">
+        <div class="lf-n">Projeto ${escHtml(x.projeto)}</div>
+        <div class="lf-c">${escHtml([...x.clientes].join(' / ')||'Cliente não informado')}</div>
+        ${x.ambientes.size?`<ul>${[...x.ambientes].map(a=>`<li>${escHtml(a)}</li>`).join('')}</ul>`:'<div class="ac-f">Ambiente não informado</div>'}
+      </div>`).join(''):'<p>Nenhum projeto encontrado para este lote.</p>';
+    abrirModal('Lote '+escHtml(lote),corpo,'<button class="btn btn-primary" onclick="fecharModal()">Fechar</button>');
+  }
+  function colFilaRolete(){
+    return colFilaHtml('No rolete', roleteFila().map(p=>{
+      const cli=p.clientes.join(' / '), amb=p.ambientes.join(', ');
+      return `<div class="and-c and-fila-c" style="--sc:${COR_FILA}">
+        <div class="ac-t"><span class="op-num">Projeto ${escHtml(p.projeto)}</span>
+          <span class="and-pill-pausa">Lote ${escHtml(p.lote)}</span></div>
+        ${(cli||amb)?`<div class="ac-cli">${escHtml([cli,amb].filter(Boolean).join(' · '))}</div>`:''}
+        <div class="ac-f">usinado ${fmtHora(p.em)} · ${filaHa(p.em)}</div>
+      </div>`;
+    }), 'Nenhum projeto aguardando a montagem');
   }
   function lerBip(cod){
     cod=String(cod||'').trim().toUpperCase();
@@ -2596,7 +2927,7 @@
     view.innerHTML=`<div class="page">
       <div class="page-head"><div><h1 class="page-title">Apontamento</h1>
         <p class="page-sub">PCP · Ordens de Produção</p></div>
-        <button class="btn btn-ghost" onclick="renderApont()">Voltar</button></div>
+        <div class="ap-head-dir">${apUserHtml()}<button class="btn btn-ghost" onclick="renderApont()">Voltar</button></div></div>
 
       <div class="ap-card" style="--ap-cor:${v.cor}">
         <div class="ap-h" style="border-color:${v.cor}">
@@ -2636,7 +2967,7 @@
           <div class="ap-sec"><label class="ap-l">Quem vai executar?</label>
             ${aptos.length?`<div class="func-grid">${aptos.map((f,i)=>
               `<button class="func-b ${apFuncs.includes(f.nome)?'on':''}" onclick="togFunc(${i})">
-                 <span class="fb-ck"></span>${escHtml(f.nome)}</button>`).join('')}</div>
+                 <span class="fb-ck"></span>${avatarHtml(usuarioPorFunc(f.nome),f.nome,'av-sm')}${escHtml(f.nome)}</button>`).join('')}</div>
               ${apFuncs.length>1?`<p class="fld-hint" style="margin-top:8px">${apFuncs.length} pessoas nesta atividade</p>`:''}`
             :`<p class="aviso">Nenhum funcionário cadastrado para <b>${escHtml(o.atividade)}</b>. Cadastre em <b>Equipe Produtiva</b>.</p>`}
           </div>
@@ -2667,7 +2998,7 @@
           :`<div class="ap-sec"><label class="ap-l">Quem está encerrando?</label>
             <div class="func-grid">${apListaAtual.map((f,i)=>
               `<button class="func-b ${apFuncs.includes(f.nome)?'on':''}" onclick="togFunc(${i})">
-                 <span class="fb-ck"></span>${escHtml(f.nome)}</button>`).join('')}</div></div>
+                 <span class="fb-ck"></span>${avatarHtml(usuarioPorFunc(f.nome),f.nome,'av-sm')}${escHtml(f.nome)}</button>`).join('')}</div></div>
           <div class="ap-duplo">
             <button class="ap-btn ap-pau" onclick="pausarOP('${o.id}')">
               <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pausar</button>
@@ -2682,7 +3013,8 @@
             <div class="af-l"><span>Fim</span><b>${fmtHora(o.fim&&o.fim.em)}</b><i>${escHtml((o.fim&&o.fim.func)||'')}</i></div>
             <div class="af-t"><span>Tempo realizado</span><b>${fmtMin(o.tempoMin)}</b></div>
           </div>
-          <button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="imprimirOP('${o.id}')">Imprimir OP</button>`}
+          <button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="imprimirOP('${o.id}')">Imprimir OP</button>
+          ${o.checklistLiberacao?`<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="imprimirChecklist('${o.id}')">Imprimir checklist de liberação</button>`:''}`}
       </div>
     </div>`;
   }
@@ -2731,6 +3063,14 @@
     const o=OPS.find(x=>x.id===id); if(!o) return;
     if(stOp(o)==='nao'){ toast('Esta OP ainda não foi iniciada'); return; }
     if(stOp(o)==='encerrada'){ toast('Esta OP já está encerrada'); return; }
+    // "Liberado do PCP": exige checklist completo (+ projetista, responsável e nº de peças)
+    // antes de encerrar. O checklist grava tudo em `checklistLiberacao` e o nº de peças em `pecasProjeto`.
+    if(o.atividade==='Liberado do PCP'){ abrirChecklist(id); return; }
+    _finalizarOPExec(id);
+  }
+  function _finalizarOPExec(id, pecas, chk){
+    const o=OPS.find(x=>x.id===id); if(!o) return;
+    if(o.atividade==='Liberado do PCP' && !(parseInt(pecas,10)>0)){ toast('Informe o número de peças do projeto antes de encerrar esta ordem de produção.'); return; }
     const lista=apFuncs.length?apFuncs.slice():funcsDe(o,'inicio');
     const agora=new Date(), agoraISO=agora.toISOString();
     if(!confirmaFora(o,agora)) return;
@@ -2746,13 +3086,297 @@
       pausas:pl, tempoMin:norm+ext, tempoNormalMin:norm, tempoExtraMin:ext, tempoPausaMin:pausado,
       foraExpediente:fora||!!o.foraExpediente,
       ...(xl.length?{extras:xl}:{}),
+      ...(pecas!=null?{pecasProjeto:pecas}:{}),
+      ...(chk?{checklistLiberacao:chk}:{}),
       ...(lm!=null?{leadMin:lm, leadDesvioMin:(norm+ext)-lm}:{})})
-      .then(()=>{ toast('OP encerrada — '+fmtMin(norm+ext)+(ext?' ('+fmtMin(ext)+' extra)':'')
+      .then(()=>{ delete CHKS[id]; toast('OP encerrada — '+fmtMin(norm+ext)+(ext?' ('+fmtMin(ext)+' extra)':'')
         +(lm!=null?((norm+ext)>lm?' · ATRASO de '+fmtMin((norm+ext)-lm):' · dentro do lead time'):'')); abrirApont(id); })
       .catch(e=>toast('Erro: '+e.message));
   }
 
 
+/* ================= CHECKLIST DE LIBERAÇÃO (atividade "Liberado do PCP") ================= */
+  // Obrigatório para encerrar a OP "Liberado do PCP": todos os itens precisam ser marcados
+  // como "Conferido" ou "N/A", e Projetista / Responsável / Nº de peças precisam estar preenchidos.
+  // O resultado fica salvo na OP em `checklistLiberacao` (com o texto de cada item no momento).
+  const CHK_SECOES=[
+    {t:'Documentação e pastas', i:[
+      "Conferir se está tudo salvo/descrito/impresso nas pastas de produção (servidor/física)",
+      "Conferir e renomear as fotos do ambiente",
+      "Conferir dados do cliente no SketchUp, no servidor e no Dinabox"]},
+    {t:'Medidas, especificações e render', i:[
+      "Conferir as medidas do projeto com a medição, incluindo pontos elétricos e hidráulicos, e conferir se não foi esquecido nada",
+      "Conferir medidas do projeto da arquiteta(o): profundidade do móvel, altura, largura...",
+      "Conferir especificações do projeto (MDF, vidros, espelhos, perfis, espessuras, abertura das portas, acessórios, divisores, aramados…). O que não estiver descrito pelo vendedor(a), pedir para escrever à mão",
+      "Conferir render: analisar se tem LED ou algo que não esteja detalhado; questionar o vendedor(a) qual é o certo",
+      "Conferir se eletros e cubas estão posicionados (TV, fogão, geladeira, bebedouro, pia, letreiro...)",
+      "Conferir lista de eletros/equipamentos, suas medidas e folgas",
+      "Conferir elétrica (tomadas e interruptores) especificada no projeto da arquiteta(o)",
+      "Conferir posicionamento de LED, arandelas, pendentes e afins (iluminações)"]},
+    {t:'Modulação e Dinabox', i:[
+      "Conferir modulação do Dinabox (medidas de módulos iguais, posição, se encostam um no outro ou na parede, se não tem nada voando, divisórias…)",
+      "Abrir gavetas e portas para conferir que não peguem em nada na hora da abertura",
+      "Conferir se as dobradiças não pegam em nada ou estão bugadas, principalmente depurador e roupeiro (se aplicar material, puxador ou outra coisa depois de deslocar, ela vai bugar)",
+      "Conferir modelo das corrediças e dobradiças",
+      "Conferir se as corrediças não estão passando do fundo do móvel",
+      "Conferir se espelhos orgânicos estão na posição certa (quando copia e cola, às vezes ele espelha)",
+      "Conferir se foram tiradas as peças dos módulos que foram feitos em geometria",
+      "Programar no Dinabox as usinagens que podem ser programadas: canaleta flexível LED (L 12,5 x P 11 mm) e recortes em geral",
+      "Usinagem kit flow",
+      "Priorizar encaixes de lado",
+      "Passar basculantes e prateleira de gaveteiro para minifix",
+      "Conferir se os cantos em 45º estão com o refilar"]},
+    {t:'MDF, espessuras e aproveitamento', i:[
+      "Observar as espessuras de MDF utilizadas e buscar o melhor aproveitamento (ex.: não vale tirar duas frentes de 18mm se o restante é 15mm, ou vice-versa)",
+      "Conferir descontos: metalon (geralmente 2mm), ferragens, quadro de perfil em portas de MDF (diminui 5mm na AxL) e estofados (geralmente 2mm)",
+      "Frente MDF amadeirado: fazer geometria e tirar uma peça inteira separada; na largura fica o mesmo, fitada; na altura total das frentes somar mais 2cm",
+      "Módulos de cor interna: confirmar com o líder do setor se precisa mudar o fundo do módulo e das gavetas para 15mm",
+      "Conferir se as chapas estão dentro da medida limite (1820 x 2720mm)",
+      "Conferir espessuras: caixaria do roupeiro de correr 18mm; frente fixa do canto morto 18mm",
+      "Conferir se o rodateto está 10mm maior para acabamento",
+      "Painéis que vão até o chão: afastamento de 15mm para o rodapezinho (considerar fita no rodapé de madeira)",
+      "Cantoneira 30x30mm branca para inferiores suspensos",
+      "Conferir se o perfil flexível está num lugar onde não tore o MDF (a espessura é maior e há esse risco)"]},
+    {t:'Portas, espelhos, molduras e ripados', i:[
+      "Portas de ambiente com puxador posicionado no sentido de abertura certo e dos dois lados",
+      "Portas com espelho, moldura ou ripados: conferir se a espessura da porta foi mudada para 15mm",
+      "Portas com moldura ou ripadas: tirar todas as fitas das frentes",
+      "Painel ripado: tirar a fita da última ripa (para passarem uma fita só na ripa e no painel juntos)",
+      "Conferir a espessura do ripado: a mesma da geometria (ex.: ripa de topo com 18,5mm, tirar o painel com 18,5mm, já prevendo a fita nas laterais para começar cortando)",
+      "Conferir espelhos com LED (prever a retirada futura caso o LED queime)",
+      "Conferir folga do rasgo do espelho jateado: o rasgo deve ser maior que o jateado (jateado com 2cm, rasgo com 4cm)",
+      "Interno dos móveis com porta reflecta ou vidro: passar o fundo para 15mm ou 18mm",
+      "Transpasse de porta de passagem com 5cm",
+      "Aumentar a estrutura da porta de correr se tiver moldura ou for ripada",
+      "Recuo frontal nas prateleiras para portas com pistão a gás, freefold e outros articuladores (geralmente 3cm)",
+      "Conferir recuo do fundo das prateleiras quando for retirado o fundo",
+      "Colocar a espessura da porta no pedido do puxador; quando for A183 com ponteiras, colocar nas observações que precisa dar desconto das ponteiras"]},
+    {t:'Geladeira, tamponamentos e acabamentos', i:[
+      "Tamponamento no móvel: quando não aparece, deixar com 70mm de largura; tamponamento de geladeira com 150mm",
+      "Laminar tamponamento de geladeira engrossado (atrás), com réguas de 15cm",
+      "Colocar acabamento ao redor do fundo da geladeira (onde fica a folga, para não aparecer parede), com réguas de 15cm",
+      "Colocar prateleira solta do forno/micro e recorte na prateleira e na base para respiro (mais ou menos 400 x 400mm)",
+      "Deixar espaço para passagem de fios de um painel de TV, não deixar a régua inteira"]},
+    {t:'Serralheria, pedido e observações para a fábrica', i:[
+      "Prever furações no detalhamento para o serralheiro",
+      "Anotar no projeto, para conferência em fábrica, as prateleiras em MDF que serão colocadas ao redor de estruturas metálicas",
+      "Conferir pedido, se não falta nada (sempre divisor de talheres em cozinha e área gourmet; suporte vassoura em lavanderia)"]},
+    {t:'Agrupamento de peças', i:[
+      "Criar grupo dos tampos soltos",
+      "Renomear cada peça antes de agrupar, para os marceneiros se localizarem na montagem de forma clara e específica (ex.: painel TV, engrossamento TV, encaixe TV)",
+      "Não usar a opção de agrupar do SketchUp (vai bugar as peças). Para agrupar: selecionar as peças, botão direito, Dinabox agrupar peças",
+      "Todos os módulos prontos no Dinabox já são um grupo",
+      "Painéis com encaixes e enchimentos devem ser agrupados juntos",
+      "O que for geometria não tem como agrupar pelo Dinabox, apenas pelo “criar grupo” do SketchUp"]}
+  ];
+  const CHK_ITENS=[];
+  CHK_SECOES.forEach((s,si)=>s.i.forEach(t=>CHK_ITENS.push({id:'i'+(CHK_ITENS.length+1),s:si,t})));
+  const CHKS={};      // rascunhos em memória, por OP (não se perdem ao fechar/reabrir a tela)
+  let CHK_ATUAL=null;
+
+  function chkEstado(o){
+    if(!CHKS[o.id]){
+      let resp=''; try{ resp=(apFuncs&&apFuncs.length?apFuncs:funcsDe(o,'inicio')).join(', '); }catch(e){}
+      CHKS[o.id]={r:{},o:{},projetista:'',responsavel:resp,pecas:o.pecasProjeto!=null?String(o.pecasProjeto):'',tent:false,fechadas:{}};
+    }
+    return CHKS[o.id];
+  }
+  function abrirChecklist(id){
+    const o=OPS.find(x=>x.id===id); if(!o) return;
+    CHK_ATUAL=id;
+    const c=chkEstado(o); c.tent=false;
+    let ov=document.getElementById('chkOv');
+    if(!ov){ ov=document.createElement('div'); ov.id='chkOv'; ov.className='chk-ov'; document.body.appendChild(ov); }
+    const r0=(o.projetosLote||[])[0]||{};
+    const hoje=new Date().toLocaleDateString('pt-BR');
+    const info=(l,v)=>`<div class="chk-inf"><span>${l}</span><b>${escHtml(v)||'—'}</b></div>`;
+    const secs=CHK_SECOES.map((s,si)=>`
+      <section class="chk-sec" id="cs-${si}">
+        <button class="chk-sh" onclick="chkTogSec(${si})">
+          <span class="chk-snum">${si+1}</span><span class="chk-st">${escHtml(s.t)}</span>
+          <span class="chk-scnt" id="cc-${si}"></span>
+          <svg class="chk-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="chk-sb">${CHK_ITENS.filter(it=>it.s===si).map(it=>`
+          <div class="chk-it" id="ci-${it.id}">
+            <div class="chk-n">${it.id.slice(1)}</div>
+            <div class="chk-tx">${escHtml(it.t)}
+              <div class="chk-ob" id="co-${it.id}"><textarea rows="2" placeholder="Observação (opcional)…" oninput="chkObsTxt('${it.id}',this.value)">${escHtml(c.o[it.id]||'')}</textarea></div>
+            </div>
+            <div class="chk-acts">
+              <button class="chk-b ok" onclick="chkSet('${it.id}','ok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Conferido</button>
+              <button class="chk-b na" onclick="chkSet('${it.id}','na')">N/A</button>
+              <button class="chk-b obs" id="cb-${it.id}" title="Adicionar observação" onclick="chkObs('${it.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
+            </div>
+          </div>`).join('')}</div>
+      </section>`).join('');
+    ov.innerHTML=`
+      <div class="chk-top">
+        <div class="chk-tl"><span class="chk-tag">Liberado do PCP</span><h2>Checklist de liberação</h2></div>
+        <div class="chk-prog"><div class="chk-bar"><i id="chkBar"></i></div><span id="chkCnt"></span></div>
+        <button class="icon-btn" title="Fechar" onclick="fecharChecklist()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="chk-main" id="chkMain"><div class="chk-col">
+        <div class="chk-card chk-head">
+          <div class="chk-infs">
+            ${info('Nº da OP',o.numero)}${info('Projeto',o.projeto)}${info('Cliente',r0.cliente)}
+            ${info('Ambiente',r0.ambiente)}${info('Consultor(a)',r0.consultor)}${info('Data',hoje)}
+          </div>
+          <div class="chk-flds">
+            <label class="chk-f" id="cf-projetista"><span>Projetista <i>*</i></span>
+              <input value="${escHtml(c.projetista)}" placeholder="Quem fez o projeto" oninput="chkCampo('projetista',this.value)"></label>
+            <label class="chk-f" id="cf-responsavel"><span>Responsável pelo preenchimento <i>*</i></span>
+              <input value="${escHtml(c.responsavel)}" placeholder="Nome de quem está preenchendo" oninput="chkCampo('responsavel',this.value)"></label>
+            <label class="chk-f pc" id="cf-pecas"><span>Nº de peças do projeto <i>*</i></span>
+              <input type="number" min="1" step="1" value="${escHtml(c.pecas)}" placeholder="Ex.: 42" oninput="chkCampo('pecas',this.value)"></label>
+          </div>
+          <p class="chk-dica">Para cada item, marque <b>Conferido</b> ou <b>N/A</b> (não se aplica a este projeto). Use o lápis para anotar uma observação.</p>
+        </div>
+        ${secs}
+      </div></div>
+      <div class="chk-foot">
+        <button class="btn btn-ghost" onclick="fecharChecklist()">Voltar</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost" onclick="chkImprimirRascunho()">Pré-visualizar / imprimir</button>
+        <button class="btn btn-primary chk-fim" onclick="chkConcluir()">Concluir e encerrar OP</button>
+      </div>`;
+    ov.classList.add('open');
+    CHK_ITENS.forEach(it=>chkPinta(it.id));
+    CHK_SECOES.forEach((s,si)=>{ if(c.fechadas[si]) document.getElementById('cs-'+si).classList.add('closed'); });
+    chkAtualiza();
+    document.getElementById('chkMain').scrollTop=0;
+  }
+  function fecharChecklist(){ const ov=document.getElementById('chkOv'); if(ov){ ov.classList.remove('open'); ov.innerHTML=''; } }
+  function chkC(){ return CHKS[CHK_ATUAL]; }
+  function chkCampo(k,v){ const c=chkC(); if(!c) return; c[k]=v; chkAtualiza(); }
+  function chkSet(id,v){
+    const c=chkC(); if(!c) return;
+    if(c.r[id]===v) delete c.r[id]; else c.r[id]=v;
+    chkPinta(id); chkAtualiza();
+  }
+  function chkObs(id){
+    const box=document.getElementById('co-'+id); if(!box) return;
+    box.classList.toggle('open');
+    if(box.classList.contains('open')) box.querySelector('textarea').focus();
+  }
+  function chkObsTxt(id,v){ const c=chkC(); if(!c) return; c.o[id]=v; const b=document.getElementById('cb-'+id); if(b) b.classList.toggle('has',!!v.trim()); }
+  function chkTogSec(si){
+    const c=chkC(); const el=document.getElementById('cs-'+si);
+    el.classList.toggle('closed'); c.fechadas[si]=el.classList.contains('closed');
+  }
+  function chkPinta(id){
+    const c=chkC(), el=document.getElementById('ci-'+id); if(!el) return;
+    const r=c.r[id];
+    el.classList.toggle('is-ok',r==='ok'); el.classList.toggle('is-na',r==='na');
+    el.classList.toggle('pend',!r && c.tent);
+    el.querySelector('.chk-b.ok').classList.toggle('on',r==='ok');
+    el.querySelector('.chk-b.na').classList.toggle('on',r==='na');
+    const t=(c.o[id]||'').trim();
+    el.querySelector('.chk-b.obs').classList.toggle('has',!!t);
+    if(t) document.getElementById('co-'+id).classList.add('open');
+  }
+  function chkAtualiza(){
+    const c=chkC(); if(!c) return;
+    const feitos=CHK_ITENS.filter(it=>c.r[it.id]).length, tot=CHK_ITENS.length;
+    const bar=document.getElementById('chkBar'), cnt=document.getElementById('chkCnt');
+    if(bar) bar.style.width=(feitos/tot*100)+'%';
+    if(cnt) cnt.textContent=feitos+' de '+tot+' itens';
+    const fim=document.querySelector('.chk-fim'); if(fim) fim.classList.toggle('ready',feitos===tot);
+    CHK_SECOES.forEach((s,si)=>{
+      const its=CHK_ITENS.filter(it=>it.s===si), f=its.filter(it=>c.r[it.id]).length;
+      const e=document.getElementById('cc-'+si); if(e) e.textContent=f+'/'+its.length;
+      const sec=document.getElementById('cs-'+si); if(sec) sec.classList.toggle('done',f===its.length);
+    });
+    if(c.tent){
+      CHK_ITENS.forEach(it=>{ const el=document.getElementById('ci-'+it.id); if(el) el.classList.toggle('pend',!c.r[it.id]); });
+      const err={projetista:!c.projetista.trim(),responsavel:!c.responsavel.trim(),pecas:!(parseInt(c.pecas,10)>0)};
+      Object.keys(err).forEach(k=>{ const e=document.getElementById('cf-'+k); if(e) e.classList.toggle('err',err[k]); });
+    }
+  }
+  function chkConcluir(){
+    const c=chkC(), id=CHK_ATUAL; if(!c) return;
+    const o=OPS.find(x=>x.id===id); if(!o) return;
+    c.tent=true; chkAtualiza();
+    const pecas=parseInt(c.pecas,10);
+    if(!(pecas>0)){
+      toast('Informe o número de peças do projeto antes de encerrar esta ordem de produção.');
+      const e=document.getElementById('cf-pecas'); if(e){ e.scrollIntoView({behavior:'smooth',block:'center'}); const i=e.querySelector('input'); if(i) i.focus(); }
+      return;
+    }
+    if(!c.projetista.trim()||!c.responsavel.trim()){
+      toast('Preencha projetista e responsável');
+      const e=document.getElementById(!c.projetista.trim()?'cf-projetista':'cf-responsavel'); if(e) e.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    const falta=CHK_ITENS.filter(it=>!c.r[it.id]);
+    if(falta.length){
+      toast('Faltam '+falta.length+' item(ns) do checklist');
+      const sec=document.getElementById('cs-'+falta[0].s); if(sec){ sec.classList.remove('closed'); c.fechadas[falta[0].s]=false; }
+      const el=document.getElementById('ci-'+falta[0].id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    const chk=chkMonta(c,true);
+    fecharChecklist();
+    _finalizarOPExec(id,pecas,chk);
+  }
+  function chkMonta(c,final){
+    return {versao:1, projetista:c.projetista.trim(), responsavel:c.responsavel.trim(),
+      pecas:parseInt(c.pecas,10)||0, dataISO:new Date().toISOString(), por:usuarioAtual(),
+      itens:CHK_ITENS.map(it=>({id:it.id,s:it.s,t:it.t,r:c.r[it.id]||'',o:(c.o[it.id]||'').trim()}))};
+  }
+
+  /* --- impressão --- */
+  function chkFolha(o,c){
+    const r0=(o.projetosLote||[])[0]||{};
+    const d=c.dataISO?new Date(c.dataISO):new Date();
+    const it=c.itens||[];
+    const ok=it.filter(x=>x.r==='ok').length, na=it.filter(x=>x.r==='na').length, pend=it.length-ok-na;
+    const info=(l,v,w)=>`<div class="cp-i${w?' w':''}"><span>${l}</span><b>${escHtml(v)||'&nbsp;'}</b></div>`;
+    let ult=-1, rows='';
+    it.forEach((x,k)=>{
+      if(x.s!==ult){ ult=x.s; rows+=`<tr class="cp-s"><td colspan="4">${escHtml((CHK_SECOES[x.s]||{}).t||'')}</td></tr>`; }
+      rows+=`<tr class="cp-r"><td class="cp-n">${k+1}</td>
+        <td>${escHtml(x.t)}${x.o?`<div class="cp-o">Obs.: ${escHtml(x.o)}</div>`:''}</td>
+        <td class="cp-c"><i class="cp-bx ${x.r==='ok'?'on':''}"></i></td>
+        <td class="cp-c"><i class="cp-bx ${x.r==='na'?'on':''}"></i></td></tr>`;
+    });
+    return `<div class="chkp">
+      <div class="cp-top">
+        <img src="https://i.postimg.cc/ZKKbdCCF/image-removebg-preview-(18).png" alt="Raldi" onerror="this.style.display='none'">
+        <div class="cp-tt"><h1>Checklist – Liberação</h1><span>Liberado do PCP · Raldi Móveis com Precisão</span></div>
+        <div class="cp-op"><span>OP</span><b>${escHtml(o.numero)}</b></div>
+      </div>
+      <div class="cp-grid">
+        ${info('Projetista',c.projetista)}${info('Cliente',r0.cliente)}${info('Ambiente',r0.ambiente)}
+        ${info('Nº da OP',o.numero)}${info('Nº do projeto',o.projeto)}${info('Data',d.toLocaleDateString('pt-BR'))}
+        ${info('Responsável pelo preenchimento',c.responsavel,1)}${info('Quantidade de peças',c.pecas)}
+      </div>
+      <table class="cp-tbl"><thead><tr><th style="width:26px">Nº</th><th>Item verificado</th><th style="width:62px">Conferido</th><th style="width:44px">N/A</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      <div class="cp-res">${ok} conferido(s) · ${na} não se aplica · ${pend} pendente(s)</div>
+      <div class="cp-ass"><div><span>${escHtml(c.responsavel)||'&nbsp;'}</span><i>Responsável pelo preenchimento</i></div>
+        <div><span>&nbsp;</span><i>Conferência / Líder do setor</i></div></div>
+    </div>`;
+  }
+  function chkMostrarFolha(o,c){
+    const ov=document.getElementById('fichaOverlay');
+    ov.innerHTML=`<div class="ficha-actions" style="width:min(820px,100%)">
+        <button class="btn btn-ghost" style="background:#fff" onclick="chkFechaFolha()">Fechar</button>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir</button></div>${chkFolha(o,c)}`;
+    ov.style.zIndex='130'; ov.onclick=e=>{ if(e.target===ov) chkFechaFolha(); };
+    setPageOrientation('portrait'); ov.classList.add('open');
+  }
+  function chkFechaFolha(){ const ov=document.getElementById('fichaOverlay'); ov.style.zIndex=''; fecharFicha(); }
+  function imprimirChecklist(id){
+    const o=OPS.find(x=>x.id===id); if(!o||!o.checklistLiberacao){ toast('Esta OP não tem checklist preenchido'); return; }
+    chkMostrarFolha(o,o.checklistLiberacao);
+  }
+  function chkImprimirRascunho(){
+    const c=chkC(), o=OPS.find(x=>x.id===CHK_ATUAL); if(!c||!o) return;
+    chkMostrarFolha(o,chkMonta(c));
+  }
+
+  
 /* ================= LEAD TIME — cadastro e painel de atrasos ================= */
   const LT={ aba:'cad', proj:null, busca:'', filtro:'' };
 
@@ -3111,6 +3735,11 @@
       else if(TELA==='painel') renderPainel();
       else if(TELA==='lead') renderLead(); });
     db.ref('contadores').on('value',s=>{ CONTADORES=s.val()||{}; });
+    db.ref('usuarios').on('value',s=>{ USUARIOS=Object.values(s.val()||{}).filter(u=>u&&u.email).sort((x,y)=>String(x.nome||'').localeCompare(String(y.nome||'')));
+      atualizarAvatarTopo();
+      if(TELA==='apont'){ const bi=document.getElementById('bipIn'); if(!(bi&&bi.value)) renderApont(); } },
+      e=>console.warn('usuarios:',e.message));
+    db.ref('painel').on('value',s=>{ if(TELA==='apont'){ const bi=document.getElementById('bipIn'); if(!(bi&&bi.value)) renderApont(); } });
     db.ref('leadtimes').on('value',s=>{ LEADS=s.val()||{};
       const ae=document.activeElement;
       if(TELA==='lead' && !(ae&&ae.classList&&ae.classList.contains('lt-inp'))) renderLead();
@@ -3168,7 +3797,7 @@
   setTimeout(diagAmbiente,120);
   auth.onAuthStateChanged(u=>{
     if(u){ document.getElementById('tuMail').textContent=u.email||'';
-      ligarListeners(); mostrarTela(app); montarNav(); irAba(abaAtual); }
+      ligarListeners(); atualizarAvatarTopo(); mostrarTela(app); montarNav(); irAba(abaAtual); }
     else{ const f=document.getElementById('loginForm'); if(f) f.reset(); mostrarTela(telaLogin);
       setTimeout(()=>{const i=document.getElementById('lgEmail'); if(i) i.focus();},80); }
   });
